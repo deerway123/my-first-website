@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>我的主页</title>
+    <style>
+        body {
+            background: linear-gradient(to right, #a8edea, #fed6e3);
+            text-align: center;
+            padding-top: 150px;
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+
+        h1 {
+            color: darkblue;
+            font-size: 48px;
+            font-family: "Microsoft YaHei", sans-serif;
+            text-shadow: 0 0 10px rgba(0, 0, 139, 0.5);
+        }
+
+        p {
+            color: #333333;
+            font-size: 24px;
+        }
+
+        img {
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+            border: 5px solid white;
+            border-radius: 10px;
+            margin-top: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px rgba(0, 0, 0, 0.5);
+        }
+
+        button {
+            margin-top: 30px;
+            padding: 15px 30px;
+            font-size: 18px;
+            background: darkblue;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: #fff;
+            padding: 15px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .nav a {
+            font-size: 20px;
+            margin: 0 15px;
+            text-decoration: none;
+            color: darkblue;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+
+        .nav a.active {
+            color: #00008b;
+            font-weight: bold;
+            border-bottom: 3px solid #00008b;
+            padding-bottom: 5px;
+        }
+
+        /* 页脚样式 */
+        footer {
+            margin-top: 80px;
+            padding: 20px 0;
+            font-size: 16px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="nav">
+        <a href="index.html" class="active">主页</a>
+        <a href="about.html">关于我</a>
+        <a href="works.html">我的作品</a>
+    </div>
+
+    <h1>我要成为程序员啦！</h1>
+    <p>今天，我用VS Code写出了我的第一个网页！</p>
+    <img src="https://picsum.photos/400/400" alt="随机图片">
+    <button id="changeColorBtn">点我换背景！</button>
+
+    <!-- 页脚 -->
+    <footer>
+        © 20216 我的个人网站 版权所有
+    </footer>
+
+    <script>
+        const btn = document.getElementById('changeColorBtn');
+        const body = document.body;
+
+        const colors = [
+            'linear-gradient(to right, #a8edea, #fed6e3)',
+            'linear-gradient(to right, #ffecd2, #fcb69f)',
+            'linear-gradient(to right, #d299c2, #fef9d7)',
+            'linear-gradient(to right, #89f7fe, #66a6ff)',
+            'linear-gradient(to right, #fa709a, #fee140)'
+        ];
+
+        btn.addEventListener('click', function(){
+            let c = colors[Math.floor(Math.random()*colors.length)];
+            body.style.background = c;
+        });
+    </script>
+
+</body>
+</html>
